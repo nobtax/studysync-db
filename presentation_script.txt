@@ -1,9 +1,0 @@
-0:00–0:45. Introduce StudySync as a proposed Python app. Explain the problem: students need a simple way to coordinate study groups and track attendance. The implemented deliverable is the SQL backend.
-
-0:45–1:45. Explain each entity and the two many-to-many relationships. Students can join several groups, and groups can contain several students. Students can attend several sessions, and sessions can contain several students.
-
-1:45–2:35. Explain 1NF atomic fields, 2NF full composite key dependency, 3NF no transitive dependency. All IDs use INTEGER, all fields are NOT NULL, and foreign keys protect references. The app validates membership before attendance is entered.
-
-2:35–4:20. Run the three SELECT statements in the SQL editor. Explain JOIN, LEFT JOIN, COUNT, SUM CASE, GROUP BY and NULLIF. SQL Lab has three members. Maya attended two sessions. Systems Review has 100% recorded attendance, SQL Lab 66.7%, and Math Circle 0%. Rates use recorded attendance only.
-
-4:20–5:00. Summarize the six tables, 25 seed rows and three tested queries. Show the public GitHub repository after you create it. Mention future Python UI and membership validation.
