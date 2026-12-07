@@ -43,8 +43,3 @@ Use SQLite (or DB Browser for SQLite). Create a new empty database and execute `
 | SQL Lab | 3 | 66.7 |
 | Math Circle | 1 | 0.0 |
 
-## ERD submission
-Import `studysync.dbml` into dbdiagram.io and use its PDF export for the exact visual canvas requested by the instructor. The included PDF is an independently rendered equivalent diagram, not a dbdiagram.io export.
-
-## GitHub
-Create a public repository named `studysync-db`, upload the deliverables, commit, and copy its URL. No remote repository has been created.
