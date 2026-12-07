@@ -1,0 +1,56 @@
+Project StudySync {
+  database_type: 'SQLite'
+  Note: 'Student study group management'
+}
+
+Table students {
+  student_id integer [pk, not null]
+  full_name varchar(100) [not null]
+  email varchar(150) [not null, unique]
+}
+
+Table courses {
+  course_id integer [pk, not null]
+  course_code varchar(20) [not null, unique]
+  course_name varchar(100) [not null]
+}
+
+Table study_groups {
+  group_id integer [pk, not null]
+  course_id integer [not null]
+  group_name varchar(100) [not null]
+}
+
+Table group_members {
+  group_id integer [not null]
+  student_id integer [not null]
+  joined_on date [not null]
+  indexes {
+    (group_id, student_id) [pk]
+  }
+}
+
+Table study_sessions {
+  session_id integer [pk, not null]
+  group_id integer [not null]
+  session_date date [not null]
+  topic varchar(100) [not null]
+}
+
+Table attendance {
+  session_id integer [not null]
+  student_id integer [not null]
+  attendance_status varchar(10) [not null]
+  indexes {
+    (session_id, student_id) [pk]
+  }
+  checks {
+    `attendance_status IN ('Present', 'Absent')`
+  }
+}
+Ref: study_groups.course_id > courses.course_id
+Ref: group_members.group_id > study_groups.group_id
+Ref: group_members.student_id > students.student_id
+Ref: study_sessions.group_id > study_groups.group_id
+Ref: attendance.session_id > study_sessions.session_id
+Ref: attendance.student_id > students.student_id
